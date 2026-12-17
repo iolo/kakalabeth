@@ -1,3 +1,5 @@
-cat kaka6.utf8.txt | node .\utf8_to_3327.js > kaka6.3327.txt 
-cat kaka6.3327.txt | java -jar applecommander-ac-1.9.0.jar -bas kaka6.dsk -bas kaka6
-applewin.exe .\kaka6.dsk
+DSK_FILE=kakalabeth.dsk
+python3 utf8_to_3327.js kaka6.utf8.txt kaka6.3327.txt
+python3 tokenize.py kaka6.3327.txt kaka6.bas
+a2kit delete -d ${DSK_FILE} -f kaka6
+cat kaka6.bas | a2kit put -d ${DSK_FILE} -f kaka6 -t atok -a 8192
